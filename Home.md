@@ -130,6 +130,163 @@ Conclusion: We use this Mapreduce to find mutual friends of two friends when the
 
 * https://spark.apache.org/docs/latest/streaming-programming-guide.html
 
+# Spark Dataframes:
+## Objective:
+There are three datasets given. Using one of them
+* We need to create a spark dataframe and perform all the struct types
+* Write 10 queries to show different patterns or operations on the dataset
+* Perform any 5 queries in Spark RDD’s and Spark Data Frames
+## Dataset Used:
+The following set of datasets are used for solving this problem
+FIFA World Cup: https://www.kaggle.com/abecklas/fifa-world-cup#WorldCupMatches.csv
+## Algorithm:
+### Part A:
+The basic code for building a spark dataframe on a dataset is to import a dataset using its respective location and to define the file format. The data set being considered here is linked to FIFA WORLDCUP.
+The following snippet shows the code for building a spark dataframe and various structtypes for respective dataset.
+Here various fields are defined using keyword struct that are used for the queries later on.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/parta_1.PNG)
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/parta_2.PNG)
+
+### Part B:
+* **Query 1:**
+The below query counts the number of titles won by Brazil.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query1.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query1_output.PNG)
+
+* **Query 2:**
+The below query shows the countries in which the attendance recorded is maximum.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query2.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query2_output.PNG)
+
+* **Query 3:**
+The below query lists out the nations that had recorded more than 30 goals.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query3.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query3_output.PNG)
+
+* **Query 4:**
+The below query sorts out the Years and the goals scored in Descending order
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query4.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query4_output.PNG)
+
+* **Query 5:**
+The below query implements Join operation on Matches and Players Dataset
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query5.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query5_output.PNG)
+
+* **Query 6:**
+The below query displays the number of matches played in each year
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query6.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query6_output.PNG)
+
+* **Query 7:**
+The below query displays the number of matches played in each stadium along with the name of it is listed
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query7.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query7_output.PNG)
+
+* **Query 8:**
+The below query lists all the number of times Caudron Rauol  was coach for France
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query8.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query8_output.PNG)
+
+* **Query 9:**
+The below query lists statistics of all games played by Sweden in the year 1938
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query9.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query9_output.PNG)
+
+* **Query 10:**
+The below query lists the players who are captains from all countries
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query10.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/b_query10_output_updated.PNG)
+
+### Part C:
+* **Query 1:**
+The following snippet shows a query that is used to display the data relating to the particular year 1998 among the entire dataset. It consists of the code using dataframe and using datafeame-sql query.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query1.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query1_output.PNG)
+
+* **Query 2:**
+The following snippet shows a query that is used to show the number of times a particular country is winner of the worldcup in the descending order.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query2.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query2_output.PNG)
+
+* **Query 3:**
+The following snippet shows a query that is used to display the data of the countries which has a goal score of 89.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query3.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query3_output.PNG)
+
+* **Query 4:**
+The following snippet shows a query that is used to display the maximum qualified teams in the worldcup.
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query4.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query4_output.PNG)
+
+* **Query 5:**
+The following snippet shows a query that is used to show the data of the countries that are in third place
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query5.PNG)
+
+Please find the output of the above query
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query5_output.PNG)
+
+
 # Spark Graphx
 ## Introduction
 ## Input
