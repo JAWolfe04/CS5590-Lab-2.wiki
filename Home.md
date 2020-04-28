@@ -1,9 +1,9 @@
 Welcome to the CS5590-Lab-2 wiki!
 * [Team Details](#Team-Details)
-* [Hadoop MapReduce Algorithm Usecase](#)
-* [Spark Data Frames Usecase](#)
-* [Spark Streaming Task Usecase](#Perform Word-Count on Twitter Streaming Data using Spark-Usecase)
-* [Spark Graphx Task Usecase](#)
+* [Hadoop MapReduce Algorithm](#Hadoop-MapReduce-Algorithm)
+* [Spark Data Frames](#Spark-Data-Frames)
+* [Spark Streaming](#Spark-Streaming)
+* [Spark Graphx](#Spark-Graphx)
 
 # Team Details
 <table>
@@ -48,7 +48,7 @@ Welcome to the CS5590-Lab-2 wiki!
 
 
 
-
+# Spark Streaming
 ## Use Case: Perform Word-Count on Twitter Streaming Data using Spark.
 ***
 ### Overview
@@ -95,7 +95,9 @@ In order to count hashtags, we'll tokenize every Twitter message in order  to ge
 
 ![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Lab2/Documentation/6.png)
 
-# **Use Case**:Hadoop MapReduce Algorithm
+# Spark Data Frames
+
+# Hadoop MapReduce Algorithm
 This lab task is to find Facebook common friends using spark.
 
 objective: The usecase we are using is A-> BCD, B->ACDE, C->ABDE, D->ABCE, E->BCD. In map phase we will find common friends of the two people. Combine them based on the mutual key and then reduce them to get the common friend list.
@@ -127,3 +129,5 @@ Conclusion: We use this Mapreduce to find mutual friends of two friends when the
 * Structured Streaming in Apache Spark 2, PluralSight Course by Janani Ravi
 
 * https://spark.apache.org/docs/latest/streaming-programming-guide.html
+
+# Spark Graphx
