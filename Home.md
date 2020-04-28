@@ -131,3 +131,10 @@ Conclusion: We use this Mapreduce to find mutual friends of two friends when the
 * https://spark.apache.org/docs/latest/streaming-programming-guide.html
 
 # Spark Graphx
+## Introduction
+## Input
+## Steps
+## Output
+## Conclusion
+## References
+1. [Nashville Meetup Network](https://www.kaggle.com/stkbailey/nashville-meetup)
