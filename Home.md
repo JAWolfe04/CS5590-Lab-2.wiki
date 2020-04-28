@@ -94,6 +94,21 @@ In order to count hashtags, we'll tokenize every Twitter message in order  to ge
 ![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Lab2/Documentation/5.png)
 
 ![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Lab2/Documentation/6.png)
+
+# **Use Case**:Hadoop MapReduce Algorithm
+
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part1/documentation/lab2-1.JPG)
+## **Mpper**
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part1/documentation/lab2-2.JPG)
+## **Reducer**
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part1/documentation/lab2-3.JPG)
+## **Main code**
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part1/documentation/lab2-4.1.JPG)
+## **Inputs**
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part1/documentation/lab2-5.JPG)
+## **outputs**
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part1/documentation/lab2-6.JPG)
+![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part1/documentation/lab2-7.JPG)
 **References:**
 
 * https://www.tweepy.org/
