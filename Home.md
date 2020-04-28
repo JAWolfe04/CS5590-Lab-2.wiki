@@ -26,21 +26,21 @@ Welcome to the CS5590-Lab-2 wiki!
         <td>la4kf@mail.umkc.edu</td>
         <td>LalithChandraAttaluri</td>
         <td>4</td>
-        <td>Hive Usecase</td>
+        <td>Spark Data Frames</td>
     </tr>
     <tr>
         <td>Karumanchi, Pranitha Saroj</td>
         <td>pkt59@mail.umkc.edu</td>
         <td>pranithakarumanchi99</td>
         <td>7</td>
-        <td>Solr Usecase</td>
+        <td>Hadoop MapReduce Algorithm</td>
     </tr>
     <tr>
         <td>Wolfe, Jonathan Andrew</td>
         <td>jawhf4@mail.umkc.edu</td>
         <td>JAWolfe04</td>
         <td>17</td>
-        <td>MapReduce Youtube Usecase</td>
+        <td>Spark Graphx Task</td>
     </tr>
 </table>
 
