@@ -98,7 +98,7 @@ In order to count hashtags, we'll tokenize every Twitter message in order  to ge
 # **Use Case**:Hadoop MapReduce Algorithm
 This lab task is to find Facebook common friends using spark.
 
-## **Objective**: The usecase we are using is A-> BCD, B->ACDE, C->ABDE, D->ABCE, E->BCD. In map phase we will find common friends of the two people. Combine them based on the mutual key and then reduce them to get the common friend list.
+objective: The usecase we are using is A-> BCD, B->ACDE, C->ABDE, D->ABCE, E->BCD. In map phase we will find common friends of the two people. Combine them based on the mutual key and then reduce them to get the common friend list.
 
  Firstly we will create a mapper class. Every line of the file is split accordingly"",Where the first component is source or base user and the rest is know as users friends list.
 
