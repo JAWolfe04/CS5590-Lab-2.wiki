@@ -99,7 +99,7 @@ In order to count hashtags, we'll tokenize every Twitter message in order  to ge
 
 ![](https://github.com/acikgozmehmet/BigDataProgramming/blob/master/Lab2/Documentation/6.png)
 
-**Recording**
+## **The video explaination for Question 3 is below**
 
 [Please click on the link to see the recording for the implementation](https://drive.google.com/open?id=1FTYJnYiNvNo7_RQh1VQzoBvTzH8i138A)
 
