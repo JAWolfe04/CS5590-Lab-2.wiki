@@ -391,5 +391,8 @@ The output data consists of 602 groups sorted in a descending order according to
 ### Limitations
 * I was able to do 3 max iterations as more than that was taking too long
 
+### Youtube Video
+[![Video Demonstration](https://img.youtube.com/vi/zsG6d75oZuM/0.jpg)](https://www.youtube.com/watch?v=zsG6d75oZuM)
+
 ### References
 1. [Nashville Meetup Network](https://www.kaggle.com/stkbailey/nashville-meetup)
