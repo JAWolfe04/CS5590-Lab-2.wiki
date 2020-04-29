@@ -123,6 +123,7 @@ Conclusion: We use this Mapreduce to find mutual friends of two friends when the
 ## **outputs**
 ![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part1/documentation/lab2-6.JPG)
 ![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part1/documentation/lab2-7.JPG)
+
 **References:**
 
 * https://www.tweepy.org/
