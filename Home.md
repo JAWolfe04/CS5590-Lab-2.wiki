@@ -26,7 +26,7 @@ Welcome to the CS5590-Lab-2 wiki!
         <td>la4kf@mail.umkc.edu</td>
         <td>LalithChandraAttaluri</td>
         <td>4</td>
-        <td>Spark Data Frames</td>
+        <td>Question 2 Spark Data Frames</td>
     </tr>
     <tr>
         <td>Karumanchi, Pranitha Saroj</td>
@@ -130,7 +130,7 @@ Conclusion: We use this Mapreduce to find mutual friends of two friends when the
 
 * https://spark.apache.org/docs/latest/streaming-programming-guide.html
 
-# Spark Dataframes:
+# Question 2 (Spark Dataframes):
 ## Objective:
 There are three datasets given. Using one of them
 * We need to create a spark dataframe and perform all the struct types
