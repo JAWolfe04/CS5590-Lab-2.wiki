@@ -292,6 +292,8 @@ The following snippet shows a query that is used to show the data of the countri
 Please find the output of the above query
 
 ![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query5_output.PNG)
+## The video explaination for Question 2 is below
+https://youtu.be/jZlwRhQ8Ty0
 
 
 # Spark Graphx
