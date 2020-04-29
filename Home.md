@@ -300,10 +300,92 @@ https://www.youtube.com/channel/UCn7LG7Q0nqexaQ1yUaBmZiA
 
 
 # Spark Graphx
-## Introduction
-## Input
-## Steps
-## Output
-## Conclusion
-## References
+### Introduction
+For this part, I performed a page rank on the group data from the website meetup.com, which is a site that manages events or meetings. The datasets are from [kaggle](https://www.kaggle.com/stkbailey/nashville-meetup) and I opted to only use the meta-groups.csv and group-edges.csv datasets, which contain the data for groups and the number of members shared between them. I used the Page Rank algorithm, which provides a ranking to a vertex based on the number and quality of connections linked to the vertex to establish the group's signifigance to other groups. Those groups with many connections incoming connections with high ranks also get a high rank.
+
+### Input
+[Vertex Data](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/Part_4/Input/meta-groups.csv)  
+[Edge Data](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/Part_4/Input/group-edges.csv)  
+The vertex data consists of 602 rows of groups and 7 columns: group_id, group_name, num_members, category_id, category_name, organizer_id and group_urlname, which we are only in group_id, group_name and num_members that are the id of the group, group name and total members in the group.  
+The edge data consists of 6692 rows of shared members between groups and 4 columns: id, group1, group2 and weight, which are the connection id, group ids and number of shared members between the groups. The edge data only has one connection listed between 2 groups.
+
+### Steps
+[Source Code](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/Part_4/Source%20Code/part4/src/main/java/lab2/part4/App.java)  
+The first step was to create the Spark Session:
+```java
+SparkSession spark = SparkSession.builder().appName("graphing").master("local[*]").getOrCreate();
+```
+
+Then I made the schema for the datasets:
+```java
+StructType edgeSchema = new StructType(new StructField[] {
+    new StructField("id", DataTypes.IntegerType, false, Metadata.empty()),
+    new StructField("group1", DataTypes.IntegerType, false, Metadata.empty()),
+    new StructField("group2", DataTypes.IntegerType, false, Metadata.empty()),
+    new StructField("weight", DataTypes.IntegerType, false, Metadata.empty())
+});
+    	
+StructType vertexSchema = new StructType(new StructField[] {
+    new StructField("group_id", DataTypes.IntegerType, false, Metadata.empty()),
+    new StructField("group_name", DataTypes.StringType, false, Metadata.empty()),
+    new StructField("num_members", DataTypes.IntegerType, false, Metadata.empty()),
+    new StructField("category_id", DataTypes.IntegerType, false, Metadata.empty()),
+    new StructField("category_name", DataTypes.StringType, false, Metadata.empty()),
+    new StructField("organizer_id", DataTypes.IntegerType, false, Metadata.empty()),
+    new StructField("group_urlname", DataTypes.StringType, false, Metadata.empty())
+});
+```
+
+Next, I read in the csv files into the dataframes using the previously created schema:
+```java
+Dataset<Row> edgeDF = spark.read().option("header", "true").schema(edgeSchema)
+    .csv("C:\\Users\\Jonathan\\Desktop\\UMKC\\CS 5590\\Labs\\CS5590-Lab-2\\Part_4\\Input\\group-edges.csv");
+Dataset<Row> vertexDF = spark.read().option("header", "true").schema(vertexSchema)
+    .csv("C:\\Users\\Jonathan\\Desktop\\UMKC\\CS 5590\\Labs\\CS5590-Lab-2\\Part_4\\Input\\meta-groups.csv");
+```
+
+Then I selected the columns I was interested in and renamed the columns to the names Graphx needed to src, dst and id from group1, group2 and group_id:
+```java
+edgeDF = edgeDF.select("group1", "group2");
+vertexDF = vertexDF.select("group_id", "group_name", "num_members");
+    	
+edgeDF = edgeDF.withColumnRenamed("group1", "src");
+edgeDF = edgeDF.withColumnRenamed("group2", "dst");
+vertexDF = vertexDF.withColumnRenamed("group_id", "id");
+```
+
+The edges dataset only contained 1 connection for each shared members connection, so to account for there being a 2 way connection I switched the src and dst into another table and unioned it with the original to make shared connections be 2 way:
+```java
+Dataset<Row> switchedEdges = edgeDF.withColumnRenamed("src", "dst1");
+switchedEdges = switchedEdges.withColumnRenamed("dst", "src");
+switchedEdges = switchedEdges.withColumnRenamed("dst1", "dst");
+edgeDF.union(switchedEdges);
+```
+
+Then I removed duplicate rows and made a graphframe:
+```java
+vertexDF = vertexDF.distinct();
+edgeDF = edgeDF.distinct();
+    	
+GraphFrame graph = new GraphFrame(vertexDF, edgeDF);
+```
+
+At this point, all that was left is to run the PageRank, sort the result in descending order and save to a file:
+```java
+GraphFrame result = graph.pageRank().resetProbability(0.15).maxIter(3).run();
+    	
+result.vertices().sort(desc("pagerank")).coalesce(1).write().option("header", "true")
+    .csv("C:\\Users\\Jonathan\\Desktop\\UMKC\\CS 5590\\Labs\\CS5590-Lab-2\\Part_4\\Output\\PageRank.csv");
+```
+
+![Run Page Rank](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/Part_4/Documentation/Run_PageRank.png)
+
+### Output
+[Page Rankings Table](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/Part_4/Output/PageRank.csv/part-00000-d1619217-3ee2-43b0-80f9-26c0e37a0026-c000.csv)  
+The output data consists of 602 groups sorted in a descending order according to Page rank with 4 columns: id, group_name, num_members and pagerank. The id is the id for the group, group_name is the name of the group, num_members is the count of members in the group and the pagerank is the page rank of the group. The "Agile Nashville User Group" is the group with the highest page rank and "Mid-South NLP & Hypnosis Meetup -- Nashville, TN Chapter" has the lowest page rank. This means that the "Agile Nashville User Group" shares more connections and influences with the other groups than anyother group and the "Mid-South NLP & Hypnosis Meetup -- Nashville, TN Chapter" has the least influence over other groups.
+
+### Limitations
+* I was able to do 3 max iterations as more than that was taking too long
+
+### References
 1. [Nashville Meetup Network](https://www.kaggle.com/stkbailey/nashville-meetup)
