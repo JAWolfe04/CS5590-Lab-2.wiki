@@ -381,7 +381,7 @@ result.vertices().sort(desc("pagerank")).coalesce(1).write().option("header", "t
 ![Run Page Rank](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/Part_4/Documentation/Run_PageRank.png)
 
 ### Output
-[Page Rankings Table](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/Part_4/Output/PageRank.csv/part-00000-d1619217-3ee2-43b0-80f9-26c0e37a0026-c000.csv)  
+[Page Rankings Table](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/Part_4/Output/PageRank.csv/part-00000-463a4479-1632-471b-8e28-82314856f74c-c000.csv)  
 The output data consists of 602 groups sorted in a descending order according to Page rank with 4 columns: id, group_name, num_members and pagerank. The id is the id for the group, group_name is the name of the group, num_members is the count of members in the group and the pagerank is the page rank of the group. The "Agile Nashville User Group" is the group with the highest page rank and "Mid-South NLP & Hypnosis Meetup -- Nashville, TN Chapter" has the lowest page rank. This means that the "Agile Nashville User Group" shares more connections and influences with the other groups than anyother group and the "Mid-South NLP & Hypnosis Meetup -- Nashville, TN Chapter" has the least influence over other groups.
 
 ### Limitations
