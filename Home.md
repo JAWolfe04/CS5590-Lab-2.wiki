@@ -294,6 +294,7 @@ Please find the output of the above query
 ![](https://github.com/JAWolfe04/CS5590-Lab-2/blob/master/part2/Documentation/c_query5_output.PNG)
 ## The video explaination for Question 2 is below
 https://youtu.be/jZlwRhQ8Ty0
+
 The video for question 1
 https://www.youtube.com/channel/UCn7LG7Q0nqexaQ1yUaBmZiA
 
